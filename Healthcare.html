@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareWell - Healthcare Information Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5fbf9;
+    color: #243d46;
+    line-height: 1.6;
+}
+
+header {
+    background: #ffffff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #168b83;
+}
+
+nav a {
+    text-decoration: none;
+    color: #243d46;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #168b83;
+}
+
+.hero {
+    background: linear-gradient(120deg, #dff5ed, #f4fbf8);
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 280px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #153b4b;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #168b83;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+    color: #60777d;
+}
+
+.btn {
+    display: inline-block;
+    background: #168b83;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #106c66;
+}
+
+.hero-image {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    font-size: 130px;
+    color: #168b83;
+}
+
+section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    color: #153b4b;
+    font-size: 32px;
+}
+
+.section-title p {
+    color: #71858a;
+    margin-top: 10px;
+}
+
+.about {
+    background: white;
+    text-align: center;
+}
+
+.about p {
+    max-width: 850px;
+    margin: auto;
+    color: #60777d;
+    font-size: 16px;
+}
+
+.services {
+    background: #f0f8f5;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 28px 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px #0000000c;
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 10px 22px #00000015;
+}
+
+.card .icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #168b83;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #60777d;
+    font-size: 14px;
+}
+
+.health {
+    background: white;
+}
+
+.health-card {
+    background: #f5fbf9;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 4px solid #168b83;
+}
+
+.health-card h3 {
+    color: #153b4b;
+    margin-bottom: 10px;
+}
+
+.health-card p {
+    color: #60777d;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.health-card a {
+    color: #168b83;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.tips {
+    background: #e9f6f1;
+}
+
+.tips ul {
+    max-width: 750px;
+    margin: auto;
+    list-style: none;
+}
+
+.tips li {
+    background: white;
+    margin: 13px 0;
+    padding: 17px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.tips li span {
+    color: #168b83;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.emergency {
+    background: #153b4b;
+    color: white;
+    text-align: center;
+}
+
+.emergency h2 {
+    margin-bottom: 15px;
+}
+
+.emergency p {
+    color: #d5e5e6;
+}
+
+.contact {
+    background: white;
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: auto;
+    background: #f5fbf9;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.contact-container label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: bold;
+}
+
+.contact-container input,
+.contact-container textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbdcd7;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.contact-container textarea {
+    resize: vertical;
+}
+
+.contact-container button {
+    margin-top: 18px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+footer {
+    background: #102f3d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✚ CareWell</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#health">Health</a>
+        <a href="#tips">Tips</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Knowledge is the first step to <span>better health.</span></h1>
+        <p>
+            Welcome to CareWell! Explore healthcare information,
+            understand common diseases and discover simple ways
+            to maintain a healthy lifestyle.
+        </p>
+        <a href="#health" class="btn">Explore Health Topics</a>
+    </div>
+
+    <div class="hero-image">✚</div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-title">
+        <h2>About Us</h2>
+        <p>Making healthcare information simple for everyone</p>
+    </div>
+
+    <p>
+        CareWell is a healthcare information website developed to
+        spread awareness about health, diseases, prevention and
+        wellness. Our aim is to provide simple and useful healthcare
+        information that helps people understand the importance of
+        maintaining good health. We encourage everyone to follow
+        healthy habits and consult qualified healthcare professionals
+        whenever necessary.
+    </p>
+</section>
+
+<section class="services" id="services">
+    <div class="section-title">
+        <h2>Our Healthcare Services</h2>
+        <p>Explore different areas of healthcare awareness</p>
+    </div>
+
+    <div class="card-container">
+
+        <div class="card">
+            <div class="icon">🏥</div>
+            <h3>Primary Care</h3>
+            <p>Learn about regular health check-ups,
+            preventive care and medical consultation.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🥗</div>
+            <h3>Healthy Nutrition</h3>
+            <p>Understand balanced diets, healthy foods
+            and the importance of proper nutrition.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>Mental Health</h3>
+            <p>Learn about emotional wellbeing,
+            stress management and mental wellness.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏃</div>
+            <h3>Physical Fitness</h3>
+            <p>Discover the benefits of regular exercise
+            and an active lifestyle.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="health" id="health">
+    <div class="section-title">
+        <h2>Health Information</h2>
+        <p>Learn about common health conditions</p>
+    </div>
+
+    <div class="card-container">
+
+        <div class="health-card">
+            <h3>Diabetes</h3>
+            <p>
+                Diabetes is a chronic condition that affects
+                how the body regulates blood glucose.
+                Regular medical care and healthy habits
+                are important.
+            </p>
+            <a href="https://www.who.int/health-topics/diabetes"
+               target="_blank" rel="noopener">
+               Learn More →
+            </a>
+        </div>
+
+        <div class="health-card">
+            <h3>Heart Diseases</h3>
+            <p>
+                Cardiovascular diseases affect the heart
+                and blood vessels. Awareness and preventive
+                healthcare are important.
+            </p>
+            <a href="https://www.who.int/health-topics/cardiovascular-diseases"
+               target="_blank" rel="noopener">
+               Learn More →
+            </a>
+        </div>
+
+        <div class="health-card">
+            <h3>Respiratory Diseases</h3>
+            <p>
+                Respiratory conditions affect the lungs
+                and breathing system. Clean air and
+                avoiding tobacco smoke support lung health.
+            </p>
+            <a href="https://www.who.int/health-topics"
+               target="_blank" rel="noopener">
+               Learn More →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="tips" id="tips">
+    <div class="section-title">
+        <h2>Health and Wellness Tips</h2>
+        <p>Simple habits for a healthier lifestyle</p>
+    </div>
+
+    <ul>
+        <li><span>01.</span> Eat a balanced and nutritious diet.</li>
+        <li><span>02.</span> Drink sufficient water every day.</li>
+        <li><span>03.</span> Exercise regularly and stay active.</li>
+        <li><span>04.</span> Get adequate sleep and proper rest.</li>
+        <li><span>05.</span> Maintain personal hygiene.</li>
+        <li><span>06.</span> Attend recommended health check-ups.</li>
+    </ul>
+</section>
+
+<section class="emergency">
+    <h2>🚑 Medical Emergency?</h2>
+    <p>
+        If you experience a medical emergency, contact your
+        local emergency service or visit the nearest hospital
+        immediately. Do not rely on this website for emergency care.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We welcome your questions and suggestions</p>
+    </div>
+
+    <div class="contact-container">
+        <form action="#">
+            <label for="name">Your Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email">
+
+            <label for="message">Message</label>
+            <textarea id="message" rows="5"
+                      placeholder="Enter your message"></textarea>
+
+            <button type="submit" class="btn">
+                Send Message
+            </button>
+        </form>
+        <p style="font-size:12px;margin-top:12px;color:#60777d;">
+            Demonstration form only. Messages are not sent or stored.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p><strong>✚ CareWell Healthcare Information Website</strong></p>
+    <p>Spreading Health Awareness for Everyone</p>
+    <p>© 2026 CareWell | Student Mini Project</p>
+</footer>
+
+</body>
+</html>
